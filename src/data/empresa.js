@@ -27,7 +27,7 @@ export const flota = [
   { tipo: 'Equipo', nombre: 'Semilargo 14,5 m', uso: 'Limón en bins, azúcar en bolsas y cargas paletizadas.', specs: [{ k: 'Tractor', v: 'Iveco' }, { k: 'Carga útil y pallets', v: null }], foto: '/img/semilargo.jpg' },
   { tipo: 'Equipo', nombre: 'Equipos cañeros', uso: 'Caña de azúcar en zafra y granos a granel.', specs: [{ k: 'Capacidad', v: '45 m³' }], foto: '/img/portada.jpg' },
   { tipo: 'Equipo', nombre: 'Batea de vuelco trasero', uso: 'Áridos, piedra, silaje y materiales a granel.', specs: [{ k: 'Capacidad', v: '25 m³' }], foto: '/img/batea.jpg', pos: '50% 62%' },
-  { tipo: 'Chasis', nombre: 'Camiones con caja', uso: 'Cargas paletizadas, distribución regional y larga distancia.', specs: [{ k: 'Carga útil', v: 'de 10 a 17 t' }, { k: 'Pallets', v: 'hasta 12' }], foto: '/img/VW17280.jpg' },
+  { tipo: 'Chasis', nombre: 'Camiones chasis', uso: 'Cargas paletizadas, carga general, distribución regional y larga distancia.', specs: [{ k: 'Carga útil', v: 'de 10 a 17 t' }, { k: 'Pallets', v: 'hasta 12' }], foto: '/img/VW17280.jpg' },
 ];
 
 // Marcas de la flota. potencia: null = a completar (Alvaro no la confirmó todavía).
