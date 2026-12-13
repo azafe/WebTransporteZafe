@@ -51,7 +51,7 @@ function Header() {
     <header className="top">
       <div className="wrap top-in">
         <a href="#inicio" className="brand" aria-label="Transporte Zafe, inicio">
-          <img src="/img/logo-tz.png" alt="" width="56" height="36" />
+          <img src="/img/web/logo-tz.webp" alt="" width="56" height="36" />
           <span><b>Transporte Zafe</b><small>Cargas desde Tucumán</small></span>
         </a>
         <nav className={`links ${abierto ? 'open' : ''}`} aria-label="Secciones">
@@ -74,8 +74,10 @@ function Hero() {
       <div className="wrap">
         <div className="hgrid">
           <div className="rv">
-            <p className="eyebrow">Transporte de cargas · Norte Argentino</p>
-            <h1>Tu carga, en camiones propios y con trato directo.</h1>
+            <h1>
+              <span className="eyebrow">Transporte de cargas en Tucumán y el NOA</span>{' '}
+              Tu carga, en camiones propios y con trato directo.
+            </h1>
             <p className="lead">
               Somos una empresa familiar de {empresa.base}. Movemos limón, caña, azúcar, cargas paletizadas
               y granel para ingenios, citrícolas y empresas de consumo masivo.
@@ -95,7 +97,15 @@ function Hero() {
           </div>
         </div>
         <figure className="hero-photo rv" style={{ '--d': '.25s' }}>
-          <img src="/img/semilargo.jpg" alt="Semilargo de Transporte Zafe con lona roja" width="1280" height="960" />
+          <img
+            src="/img/web/semilargo.webp"
+            srcSet="/img/web/semilargo-800.webp 800w, /img/web/semilargo.webp 1280w"
+            sizes="(max-width: 1080px) 100vw, 1032px"
+            alt="Camión semilargo de Transporte Zafe con lona roja, transporte de cargas en Tucumán"
+            width="1280"
+            height="960"
+            fetchPriority="high"
+          />
           <figcaption>Semilargo 14,5 m · Tractor Iveco</figcaption>
         </figure>
       </div>
@@ -112,7 +122,7 @@ function Clientes() {
         <div className="cli-grid">
           {clientes.map((c, i) => (
             <article key={c.nombre} className="mod cli rv" style={{ '--d': `${i * 0.08}s` }}>
-              <div className="cli-logo"><img src={c.logo} alt={c.nombre} loading="lazy" /></div>
+              <div className="cli-logo"><img src={c.logo} alt={`Logo de ${c.nombre}`} loading="lazy" decoding="async" /></div>
               <h3>{c.nombre}</h3>
               <ul>{c.trabajos.map((t) => <li key={t}>{t}</li>)}</ul>
             </article>
@@ -128,13 +138,13 @@ function Servicios() {
     <section className="sec sec-alt" id="servicios">
       <div className="wrap">
         <p className="kicker rv">Servicios</p>
-        <h2 className="rv">Lo que transportamos.</h2>
+        <h2 className="rv">Qué transportamos en el NOA y a todo el país.</h2>
         <p className="lead rv">Cargas de las industrias azucarera, citrícola y comercial, desde el NOA hacia todo el país.</p>
         <div className="next">
           {servicios.map((s, i) => (
             <div key={s.titulo} className="rv" style={{ '--d': `${(i % 3) * 0.08}s` }}>
               <small>{String(i + 1).padStart(2, '0')}</small>
-              <b>{s.titulo}</b>
+              <h3>{s.titulo}</h3>
               <p>{s.texto}</p>
             </div>
           ))}
@@ -158,7 +168,7 @@ function Flota() {
           {flota.map((u, i) => (
             <article key={u.nombre} className="mod unit rv" style={{ '--d': `${(i % 2) * 0.08}s` }}>
               <div className="unit-img">
-                <img src={u.foto} alt={u.nombre} loading="lazy" style={u.pos ? { objectPosition: u.pos } : undefined} />
+                <img src={u.foto} alt={u.alt} loading="lazy" decoding="async" style={u.pos ? { objectPosition: u.pos } : undefined} />
               </div>
               <div className="unit-body">
                 <h3>{u.nombre}</h3>
@@ -225,7 +235,7 @@ function Confianza() {
           <div className="next next-1">
             {razones.map((r, i) => (
               <div key={r.t} className="rv" style={{ '--d': `${i * 0.08}s` }}>
-                <b>{r.t}</b>
+                <h3>{r.t}</h3>
                 <p>{r.d}</p>
               </div>
             ))}
@@ -270,7 +280,7 @@ function Cotizar() {
             <li><Clock size={20} /> {empresa.horario}</li>
           </ul>
           <div className="sign">
-            <img className="sign-logo" src="/img/logo-claro.png" alt="Logo de Transporte Zafe" width="96" height="80" loading="lazy" />
+            <img className="sign-logo" src="/img/web/logo-claro.webp" alt="Logo de Transporte Zafe" width="96" height="80" loading="lazy" />
             <div><b>Transporte Zafe</b><span>Empresa familiar · {empresa.base}</span></div>
           </div>
         </div>
@@ -298,7 +308,7 @@ function Footer() {
   return (
     <footer className="foot">
       <div className="wrap foot-in">
-        <span>© {new Date().getFullYear()} Transporte Zafe · {empresa.base}</span>
+        <span suppressHydrationWarning>© {new Date().getFullYear()} Transporte Zafe · Transporte de cargas · {empresa.base}</span>
         <span>
           <a href={waLink(WA_CONSULTA)} target="_blank" rel="noopener noreferrer">{empresa.whatsappVisible}</a>
           {' · '}
@@ -322,7 +332,7 @@ function BarraCelular() {
 function WhatsAppFlotante() {
   return (
     <a className="wa-float" href={waLink('Hola Transporte Zafe, estoy en su web y quiero consultar por un viaje.')} target="_blank" rel="noopener noreferrer" aria-label="Escribinos por WhatsApp">
-      <img src="/img/logowp.png" alt="" />
+      <img src="/img/web/whatsapp.webp" alt="" width="58" height="58" loading="lazy" />
     </a>
   );
 }

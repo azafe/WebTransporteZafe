@@ -24,10 +24,10 @@ export const servicios = [
 
 // Flota por tipo de trabajo. No se muestra la cantidad de unidades (pedido de Alvaro).
 export const flota = [
-  { tipo: 'Equipo', nombre: 'Semilargo 14,5 m', uso: 'Limón en bins, azúcar en bolsas y cargas paletizadas.', specs: [{ k: 'Tractor', v: 'Iveco' }], foto: '/img/semilargo.jpg' },
-  { tipo: 'Equipo', nombre: 'Equipos cañeros', uso: 'Caña de azúcar en zafra y granos a granel.', specs: [], foto: '/img/portada.jpg' },
-  { tipo: 'Equipo', nombre: 'Batea de vuelco trasero', uso: 'Áridos, piedra, silaje y materiales a granel.', specs: [{ k: 'Capacidad', v: '25 m³' }], foto: '/img/batea.jpg', pos: '50% 62%' },
-  { tipo: 'Chasis', nombre: 'Camiones chasis', uso: 'Cargas paletizadas, carga general, distribución regional y larga distancia.', specs: [], foto: '/img/VW17280.jpg' },
+  { tipo: 'Equipo', nombre: 'Semilargo 14,5 m', uso: 'Limón en bins, azúcar en bolsas y cargas paletizadas.', specs: [{ k: 'Tractor', v: 'Iveco' }], foto: '/img/web/semilargo-800.webp', alt: 'Semilargo de 14,5 m de Transporte Zafe con tractor Iveco, para limón en bins, azúcar y cargas paletizadas' },
+  { tipo: 'Equipo', nombre: 'Equipos cañeros', uso: 'Caña de azúcar en zafra y granos a granel.', specs: [], foto: '/img/web/portada.webp', alt: 'Equipo cañero de Transporte Zafe para el transporte de caña de azúcar en zafra' },
+  { tipo: 'Equipo', nombre: 'Batea de vuelco trasero', uso: 'Áridos, piedra, silaje y materiales a granel.', specs: [{ k: 'Capacidad', v: '25 m³' }], foto: '/img/web/batea.webp', alt: 'Batea de vuelco trasero de 25 m³ de Transporte Zafe para áridos y cargas a granel', pos: '50% 62%' },
+  { tipo: 'Chasis', nombre: 'Camiones chasis', uso: 'Cargas paletizadas, carga general, distribución regional y larga distancia.', specs: [], foto: '/img/web/vw17280.webp', alt: 'Camión chasis Volkswagen de Transporte Zafe para cargas paletizadas y carga general' },
 ];
 
 // Marcas de la flota. potencia: null = a completar (Alvaro no la confirmó todavía).
@@ -40,10 +40,10 @@ export const marcas = [
 ];
 
 export const clientes = [
-  { nombre: 'Argenti Lemon', logo: '/img/argentilemon.png', trabajos: ['Limón en bins con semilargo', 'Limón a granel para industria'] },
-  { nombre: 'Grupo Los Balcanes', logo: '/img/grupolosbalcanes.png', trabajos: ['Caña de azúcar con equipo cañero', 'Bolsas de azúcar con semilargo'] },
-  { nombre: 'Ingenio Santa Rosa', logo: '/img/santarosa.png', trabajos: ['Caña de azúcar con equipo cañero'] },
-  { nombre: 'Cervecería y Maltería Quilmes', logo: '/img/quilmes.png', trabajos: ['Cajones de cerveza con semilargo'] },
+  { nombre: 'Argenti Lemon', logo: '/img/web/argentilemon.webp', trabajos: ['Limón en bins con semilargo', 'Limón a granel para industria'] },
+  { nombre: 'Grupo Los Balcanes', logo: '/img/web/grupolosbalcanes.webp', trabajos: ['Caña de azúcar con equipo cañero', 'Bolsas de azúcar con semilargo'] },
+  { nombre: 'Ingenio Santa Rosa', logo: '/img/web/santarosa.webp', trabajos: ['Caña de azúcar con equipo cañero'] },
+  { nombre: 'Cervecería y Maltería Quilmes', logo: '/img/web/quilmes.webp', trabajos: ['Cajones de cerveza con semilargo'] },
 ];
 
 // Documentación y seguros que suelen pedir los dadores de carga.
