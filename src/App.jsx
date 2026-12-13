@@ -1,13 +1,43 @@
-import React, { useState } from 'react';
-import {
-  Citrus, Wheat, Boxes, Package, Mountain, Route, Phone, Mail, MapPin, Clock,
-  Menu, X, ShieldCheck, ArrowRight, Camera, MessageCircle, Handshake, Truck,
-  ClipboardList, Smartphone, Wrench,
-} from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Phone, Mail, MapPin, Clock, Menu, X, ArrowRight, MessageCircle, ShieldCheck } from 'lucide-react';
 import { empresa, waLink, servicios, flota, marcas, clientes, documentacion, tiposCarga } from './data/empresa';
-import Pendiente from './components/Pendiente';
 
-const iconos = { citrus: Citrus, wheat: Wheat, boxes: Boxes, package: Package, mountain: Mountain, route: Route };
+const WA_CONSULTA = 'Hola Transporte Zafe, quiero consultar por un viaje.';
+
+// Aparición al hacer scroll y números que cuentan, como en las páginas de Zafe Labs.
+function useReveal() {
+  useEffect(() => {
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) return undefined;
+    document.documentElement.classList.add('js');
+    const count = (el) => {
+      if (el.dataset.done) return;
+      el.dataset.done = '1';
+      const to = +el.dataset.count;
+      const pre = el.dataset.prefix || '';
+      const suf = el.dataset.suffix || '';
+      let t0 = null;
+      const step = (t) => {
+        if (t0 === null) t0 = t;
+        const p = Math.min(1, (t - t0) / 1400);
+        const e = 1 - Math.pow(1 - p, 3);
+        el.textContent = pre + Math.round(to * e) + suf;
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        e.target.querySelectorAll('[data-count]').forEach(count);
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.rv').forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+}
 
 function Header() {
   const [abierto, setAbierto] = useState(false);
@@ -16,185 +46,58 @@ function Header() {
     ['#flota', 'Flota'],
     ['#clientes', 'Clientes'],
     ['#documentacion', 'Documentación'],
-    ['#cotizar', 'Contacto'],
   ];
   return (
-    <header className="header">
-      <div className="topbar">
-        <div className="wrap topbar-in">
-          <span><MapPin size={14} /> {empresa.base}</span>
-          <span className="hide-sm"><Clock size={14} /> Atención 24/7</span>
-          <a href={waLink('Hola Transporte Zafe, quiero consultar por un viaje.')} target="_blank" rel="noopener noreferrer"><Phone size={14} /> {empresa.whatsappVisible}</a>
-          <a href={`mailto:${empresa.email}`} className="hide-sm"><Mail size={14} /> {empresa.email}</a>
-        </div>
+    <header className="top">
+      <div className="wrap top-in">
+        <a href="#inicio" className="brand" aria-label="Transporte Zafe, inicio">
+          <img src="/img/logo.jpg" alt="" width="40" height="40" />
+          <span><b>Transporte Zafe</b><small>Cargas desde Tucumán</small></span>
+        </a>
+        <nav className={`links ${abierto ? 'open' : ''}`} aria-label="Secciones">
+          {links.map(([href, txt]) => (
+            <a key={href} href={href} onClick={() => setAbierto(false)}>{txt}</a>
+          ))}
+          <a href="#cotizar" className="btn btn-acc" onClick={() => setAbierto(false)}>Cotizar un viaje</a>
+        </nav>
+        <button className="toggle" onClick={() => setAbierto(!abierto)} aria-label={abierto ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={abierto}>
+          {abierto ? <X size={26} /> : <Menu size={26} />}
+        </button>
       </div>
-      <nav className="nav">
-        <div className="wrap nav-in">
-          <a href="#inicio" className="brand" aria-label="Transporte Zafe, inicio">
-            <img src="/img/logo.jpg" alt="Logo de Transporte Zafe" />
-            <span>Transporte <b>Zafe</b></span>
-          </a>
-          <div className={`nav-links ${abierto ? 'open' : ''}`}>
-            {links.map(([href, txt]) => (
-              <a key={href} href={href} onClick={() => setAbierto(false)}>{txt}</a>
-            ))}
-            <a href="#cotizar" className="btn btn-red" onClick={() => setAbierto(false)}>Cotizar un viaje</a>
-          </div>
-          <button className="nav-toggle" onClick={() => setAbierto(!abierto)} aria-label="Abrir menú">
-            {abierto ? <X size={26} /> : <Menu size={26} />}
-          </button>
-        </div>
-      </nav>
     </header>
   );
 }
 
 function Hero() {
   return (
-    <section className="hero" id="inicio">
-      <div className="hero-media" aria-hidden="true" />
-      <div className="wrap hero-in">
-        <div className="hero-text">
-        <p className="eyebrow">Transporte de cargas · Norte Argentino</p>
-        <h1>Flota propia y trato directo para mover tu carga en el NOA</h1>
-        <p className="hero-lead">
-          Somos una empresa familiar de Tucumán con semilargo, equipos cañeros, batea y chasis.
-          Trabajamos para ingenios, citrícolas y empresas de consumo masivo.
-        </p>
-        <div className="hero-ctas">
-          <a href="#cotizar" className="btn btn-red btn-lg">Cotizar un viaje <ArrowRight size={18} /></a>
-          <a href="#flota" className="btn btn-ghost btn-lg">Ver la flota</a>
+    <section className="hero dark" id="inicio">
+      <div className="wrap">
+        <div className="hgrid">
+          <div className="rv">
+            <p className="eyebrow">Transporte de cargas · Norte Argentino</p>
+            <h1>Tu carga, en camiones propios y con trato directo.</h1>
+            <p className="lead">
+              Somos una empresa familiar de {empresa.base}. Movemos limón, caña, azúcar, cargas paletizadas
+              y granel para ingenios, citrícolas y empresas de consumo masivo.
+            </p>
+            <div className="ctas">
+              <a href="#cotizar" className="btn btn-acc btn-lg">Cotizar un viaje <ArrowRight size={18} /></a>
+              <a href={waLink(WA_CONSULTA)} target="_blank" rel="noopener noreferrer" className="btn btn-line btn-lg">
+                <MessageCircle size={18} /> {empresa.whatsappVisible}
+              </a>
+            </div>
+          </div>
+          <div className="kpis rv" style={{ '--d': '.15s' }}>
+            <div className="kpi"><b data-count={empresa.anios} data-prefix="+">+{empresa.anios}</b><span>años en el rubro</span></div>
+            <div className="kpi"><b>24/7</b><span>respondemos por celular y mail</span></div>
+            <div className="kpi"><b data-count="4">4</b><span>tipos de unidad para cada trabajo</span></div>
+            <div className="kpi"><b data-count="25" data-suffix=" m³">25 m³</b><span>en la batea de vuelco</span></div>
+          </div>
         </div>
-        <ul className="hero-facts">
-          <li><strong>+{empresa.anios} años</strong><span>en el rubro</span></li>
-          <li><strong>Flota propia</strong><span>camiones y equipos</span></li>
-          <li><strong>Base en Tucumán</strong><span>viajes a todo el país</span></li>
-        </ul>
-        </div>
-        <figure className="hero-photo">
+        <figure className="hero-photo rv" style={{ '--d': '.25s' }}>
           <img src="/img/semilargo.jpg" alt="Semilargo de Transporte Zafe con lona roja" width="1280" height="960" />
-          <figcaption>Semilargo 14,5 m</figcaption>
+          <figcaption>Semilargo 14,5 m · Tractor Iveco</figcaption>
         </figure>
-      </div>
-    </section>
-  );
-}
-
-function LogoStrip() {
-  return (
-    <section className="logos">
-      <div className="wrap">
-        <p className="logos-title">Empresas que confiaron en nosotros</p>
-        <div className="logos-row">
-          {clientes.map((c) => <img key={c.nombre} src={c.logo} alt={c.nombre} loading="lazy" />)}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function SectionHead({ kicker, titulo, texto }) {
-  return (
-    <div className="sec-head">
-      <p className="kicker">{kicker}</p>
-      <h2>{titulo}</h2>
-      {texto && <p className="sec-text">{texto}</p>}
-    </div>
-  );
-}
-
-function Servicios() {
-  return (
-    <section className="sec" id="servicios">
-      <div className="wrap">
-        <SectionHead kicker="Servicios" titulo="Qué transportamos" texto="Cargas de las industrias azucarera, citrícola y comercial del Norte Argentino." />
-        <div className="svc-grid">
-          {servicios.map((s, i) => {
-            const Icono = iconos[s.icono];
-            return (
-              <article key={s.titulo} className="svc">
-                <span className="svc-num">{String(i + 1).padStart(2, '0')}</span>
-                <Icono size={30} className="svc-icon" />
-                <h3>{s.titulo}</h3>
-                <p>{s.texto}</p>
-              </article>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Flota() {
-  return (
-    <section className="sec sec-gray" id="flota">
-      <div className="wrap">
-        <SectionHead kicker="Flota" titulo="Una unidad para cada tipo de trabajo" texto="Equipos propios para la zafra, el limón, los áridos y la carga general. El mantenimiento lo hacemos nosotros y cada viaje queda registrado en nuestro sistema de gestión." />
-        <div className="fleet-grid">
-          {flota.map((u) => (
-            <article key={u.nombre} className="unit">
-              <div className="unit-img">
-                {u.foto ? (
-                  <img src={u.foto} alt={u.nombre} loading="lazy" style={u.pos ? { objectPosition: u.pos } : undefined} />
-                ) : (
-                  <div className="unit-ph"><Camera size={30} /><Pendiente texto="Foto a completar" /></div>
-                )}
-                <span className="unit-tag">{u.tipo}</span>
-              </div>
-              <div className="unit-body">
-                <h3>{u.nombre}</h3>
-                <p>{u.uso}</p>
-                {u.specs.length > 0 && (
-                  <ul className="unit-spec">
-                    {u.specs.map((s) => (
-                      <li key={s.k}><span>{s.k}</span><strong>{s.v ? s.v : <Pendiente />}</strong></li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            </article>
-          ))}
-        </div>
-        <div className="brands">
-          <p className="brands-title">Marcas con las que trabajamos</p>
-          <ul className="brands-row">
-            {marcas.map((m) => (
-              <li key={m.nombre}>
-                <strong>{m.nombre}</strong>
-                <span>Potencia: {m.potencia ? m.potencia : <Pendiente />}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function ComoTrabajamos() {
-  const pasos = [
-    { icono: MessageCircle, t: 'Nos contás la carga', d: 'Origen, destino, tipo de carga y fecha.' },
-    { icono: ClipboardList, t: 'Te cotizamos', d: 'Confirmamos unidad, chofer y precio.' },
-    { icono: Truck, t: 'Cargamos y salimos', d: 'Con la documentación de la unidad y del chofer.' },
-    { icono: Smartphone, t: 'Viaje registrado', d: 'Cada viaje queda en nuestro sistema, con app para choferes.' },
-  ];
-  return (
-    <section className="sec sec-dark">
-      <div className="wrap">
-        <SectionHead kicker="Cómo trabajamos" titulo="De la consulta a la entrega" />
-        <ol className="steps">
-          {pasos.map((p, i) => {
-            const Icono = p.icono;
-            return (
-              <li key={p.t} className="step">
-                <div className="step-top"><span className="step-n">{i + 1}</span><Icono size={26} /></div>
-                <h3>{p.t}</h3>
-                <p>{p.d}</p>
-              </li>
-            );
-          })}
-        </ol>
       </div>
     </section>
   );
@@ -204,16 +107,101 @@ function Clientes() {
   return (
     <section className="sec" id="clientes">
       <div className="wrap">
-        <SectionHead kicker="Experiencia" titulo="Trabajos que ya hicimos" />
+        <p className="kicker rv">Experiencia</p>
+        <h2 className="rv">Empresas que ya confiaron en nosotros.</h2>
         <div className="cli-grid">
-          {clientes.map((c) => (
-            <article key={c.nombre} className="cli">
+          {clientes.map((c, i) => (
+            <article key={c.nombre} className="mod cli rv" style={{ '--d': `${i * 0.08}s` }}>
               <div className="cli-logo"><img src={c.logo} alt={c.nombre} loading="lazy" /></div>
-              <div>
-                <h3>{c.nombre}</h3>
-                <ul>{c.trabajos.map((t) => <li key={t}>{t}</li>)}</ul>
+              <h3>{c.nombre}</h3>
+              <ul>{c.trabajos.map((t) => <li key={t}>{t}</li>)}</ul>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Servicios() {
+  return (
+    <section className="sec sec-alt" id="servicios">
+      <div className="wrap">
+        <p className="kicker rv">Servicios</p>
+        <h2 className="rv">Lo que transportamos.</h2>
+        <p className="lead rv">Cargas de las industrias azucarera, citrícola y comercial, desde el NOA hacia todo el país.</p>
+        <div className="next">
+          {servicios.map((s, i) => (
+            <div key={s.titulo} className="rv" style={{ '--d': `${(i % 3) * 0.08}s` }}>
+              <small>{String(i + 1).padStart(2, '0')}</small>
+              <b>{s.titulo}</b>
+              <p>{s.texto}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Flota() {
+  return (
+    <section className="sec" id="flota">
+      <div className="wrap">
+        <p className="kicker rv">Flota</p>
+        <h2 className="rv">Una unidad para cada tipo de trabajo.</h2>
+        <p className="lead rv">
+          Equipos propios para la zafra, el limón, los áridos y la carga general. El mantenimiento lo hacemos
+          nosotros y cada viaje queda registrado en nuestro sistema de gestión.
+        </p>
+        <div className="fleet">
+          {flota.map((u, i) => (
+            <article key={u.nombre} className="mod unit rv" style={{ '--d': `${(i % 2) * 0.08}s` }}>
+              <div className="unit-img">
+                <img src={u.foto} alt={u.nombre} loading="lazy" style={u.pos ? { objectPosition: u.pos } : undefined} />
+              </div>
+              <div className="unit-body">
+                <h3>{u.nombre}</h3>
+                <p>{u.uso}</p>
+                {u.specs.length > 0 && (
+                  <ul className="spec">
+                    {u.specs.map((s) => <li key={s.k}><span>{s.k}</span><strong>{s.v}</strong></li>)}
+                  </ul>
+                )}
               </div>
             </article>
+          ))}
+        </div>
+        <h3 className="brands-title rv">Las marcas de nuestros camiones</h3>
+        <ul className="brands rv">
+          {marcas.map((m) => (
+            <li key={m.nombre}><b>{m.nombre}</b><span>{m.potencia}</span></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+function ComoTrabajamos() {
+  const pasos = [
+    { t: 'Nos contás la carga', d: 'Origen, destino, tipo de carga y fecha.' },
+    { t: 'Te cotizamos', d: 'Confirmamos unidad, chofer y precio.' },
+    { t: 'Cargamos y salimos', d: 'Con la documentación de la unidad y del chofer.' },
+    { t: 'Viaje registrado', d: 'Cada viaje queda en nuestro sistema, con app para choferes.' },
+  ];
+  return (
+    <section className="sec dark">
+      <div className="wrap">
+        <p className="kicker rv">Cómo trabajamos</p>
+        <h2 className="rv">De la consulta a la entrega.</h2>
+        <div className="steps rv">
+          {pasos.map((p, i) => (
+            <div key={p.t} className={`step ${i === pasos.length - 1 ? 'last' : ''}`} style={{ height: `${55 + i * 15}%`, '--d': `${i * 0.12}s` }}>
+              <small>Paso {i + 1}</small>
+              <b>{p.t}</b>
+              <p>{p.d}</p>
+            </div>
           ))}
         </div>
       </div>
@@ -223,38 +211,34 @@ function Clientes() {
 
 function Confianza() {
   const razones = [
-    { icono: Handshake, t: 'Trato directo con los dueños', d: 'Empresa familiar: hablás con quien decide.' },
-    { icono: Wrench, t: 'Flota propia y mantenida', d: 'Las unidades son nuestras y las cuidamos nosotros.' },
-    { icono: Smartphone, t: 'Viajes registrados', d: 'Sistema de gestión propio para cada viaje.' },
+    { t: 'Trato directo con los dueños', d: 'Empresa familiar: hablás con quien decide.' },
+    { t: 'Flota propia y mantenida', d: 'Las unidades son nuestras y las cuidamos nosotros.' },
+    { t: 'Viajes registrados', d: 'Sistema de gestión propio para cada viaje.' },
   ];
+  const docs = documentacion.filter((d) => d.detalle);
   return (
-    <section className="sec sec-gray" id="documentacion">
-      <div className="wrap trust">
-        <div>
-          <SectionHead kicker="Confianza" titulo="Por qué elegirnos" />
-          <div className="reasons">
-            {razones.map((r) => {
-              const Icono = r.icono;
-              return (
-                <div key={r.t} className="reason">
-                  <Icono size={26} />
-                  <div><h3>{r.t}</h3><p>{r.d}</p></div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-        <div className="docs">
-          <h3><ShieldCheck size={22} /> Documentación para darnos de alta</h3>
-          <p className="docs-sub">Te enviamos la carpeta para darnos de alta como proveedor.</p>
-          <ul>
-            {documentacion.filter((d) => d.detalle).map((d) => (
-              <li key={d.titulo}>
-                <span className="docs-t">{d.titulo}</span>
-                <span className="docs-d">{d.detalle ? d.detalle : <Pendiente />}</span>
-              </li>
+    <section className="sec sec-alt" id="documentacion">
+      <div className="wrap">
+        <p className="kicker rv">Confianza</p>
+        <h2 className="rv">Por qué elegirnos.</h2>
+        <div className="trust">
+          <div className="next next-1">
+            {razones.map((r, i) => (
+              <div key={r.t} className="rv" style={{ '--d': `${i * 0.08}s` }}>
+                <b>{r.t}</b>
+                <p>{r.d}</p>
+              </div>
             ))}
-          </ul>
+          </div>
+          <aside className="mod docs rv" style={{ '--d': '.2s' }}>
+            <h3><ShieldCheck size={22} /> Documentación para darnos de alta</h3>
+            <p>Te enviamos la carpeta para darnos de alta como proveedor.</p>
+            <ul>
+              {docs.map((d) => (
+                <li key={d.titulo}><span>{d.titulo}</span><strong>{d.detalle}</strong></li>
+              ))}
+            </ul>
+          </aside>
         </div>
       </div>
     </section>
@@ -273,18 +257,24 @@ function Cotizar() {
     window.open(waLink(mensaje), '_blank', 'noopener');
   };
   return (
-    <section className="sec" id="cotizar">
+    <section className="sec dark" id="cotizar">
       <div className="wrap quote">
-        <div className="quote-info">
-          <SectionHead kicker="Contacto" titulo="¿Tenés una carga para mover?" texto="Completá los datos y nos llega por WhatsApp. Te respondemos con disponibilidad y precio." />
-          <ul className="contact-list">
-            <li><Phone size={20} /> <a href={waLink('Hola Transporte Zafe, quiero consultar por un viaje.')} target="_blank" rel="noopener noreferrer">{empresa.whatsappVisible}</a></li>
+        <div className="rv">
+          <p className="kicker">Contacto</p>
+          <h2>¿Tenés una carga para mover?</h2>
+          <p className="lead">Completá los datos y nos llega por WhatsApp. Te respondemos con disponibilidad y precio.</p>
+          <ul className="contact">
+            <li><Phone size={20} /> <a href={waLink(WA_CONSULTA)} target="_blank" rel="noopener noreferrer">{empresa.whatsappVisible}</a></li>
             <li><Mail size={20} /> <a href={`mailto:${empresa.email}`}>{empresa.email}</a></li>
             <li><MapPin size={20} /> {empresa.base}, Argentina</li>
-            <li><Clock size={20} /> {empresa.horario ? empresa.horario : <>Horario: <Pendiente /></>}</li>
+            <li><Clock size={20} /> {empresa.horario}</li>
           </ul>
+          <div className="sign">
+            <div className="seal"><img src="/img/logo.jpg" alt="" width="44" height="44" /></div>
+            <div><b>Transporte Zafe</b><span>Empresa familiar · {empresa.base}</span></div>
+          </div>
         </div>
-        <form className="quote-form" onSubmit={enviar}>
+        <form className="form rv" style={{ '--d': '.15s' }} onSubmit={enviar}>
           <label>Empresa o nombre<input value={f.empresa} onChange={set('empresa')} placeholder="Ej: Citrícola del Norte" /></label>
           <div className="row2">
             <label>Origen<input required value={f.origen} onChange={set('origen')} placeholder="Ej: Famaillá" /></label>
@@ -296,8 +286,8 @@ function Cotizar() {
             </label>
             <label>Fecha estimada<input type="date" value={f.fecha} onChange={set('fecha')} /></label>
           </div>
-          <button type="submit" className="btn btn-red btn-lg btn-block"><MessageCircle size={18} /> Enviar por WhatsApp</button>
-          <p className="form-note">Se abre WhatsApp con tu consulta lista para enviar.</p>
+          <button type="submit" className="btn btn-acc btn-lg btn-block"><MessageCircle size={18} /> Enviar por WhatsApp</button>
+          <p className="src">Se abre WhatsApp con tu consulta lista para enviar.</p>
         </form>
       </div>
     </section>
@@ -306,28 +296,26 @@ function Cotizar() {
 
 function Footer() {
   return (
-    <footer className="footer">
-      <div className="wrap footer-in">
-        <div className="footer-brand">
-          <img src="/img/logo.jpg" alt="Transporte Zafe" />
-          <p>Transporte de cargas con flota propia desde Tucumán para el Norte Argentino y todo el país.</p>
-        </div>
-        <div>
-          <h4>Secciones</h4>
-          <a href="#servicios">Servicios</a>
-          <a href="#flota">Flota</a>
-          <a href="#clientes">Clientes</a>
-          <a href="#documentacion">Documentación</a>
-        </div>
-        <div>
-          <h4>Contacto</h4>
-          <a href={waLink('Hola Transporte Zafe, quiero consultar por un viaje.')} target="_blank" rel="noopener noreferrer">{empresa.whatsappVisible}</a>
+    <footer className="foot">
+      <div className="wrap foot-in">
+        <span>© {new Date().getFullYear()} Transporte Zafe · {empresa.base}</span>
+        <span>
+          <a href={waLink(WA_CONSULTA)} target="_blank" rel="noopener noreferrer">{empresa.whatsappVisible}</a>
+          {' · '}
           <a href={`mailto:${empresa.email}`}>{empresa.email}</a>
-          <span>{empresa.base}</span>
-        </div>
+        </span>
       </div>
-      <div className="footer-bottom wrap">© {new Date().getFullYear()} Transporte Zafe. Todos los derechos reservados.</div>
     </footer>
+  );
+}
+
+// En celular, una barra fija abajo para cotizar sin buscar el formulario.
+function BarraCelular() {
+  return (
+    <div className="mbar">
+      <a href={waLink(WA_CONSULTA)} target="_blank" rel="noopener noreferrer" className="btn btn-acc"><MessageCircle size={18} /> WhatsApp</a>
+      <a href="#cotizar" className="btn btn-line">Cotizar un viaje</a>
+    </div>
   );
 }
 
@@ -340,21 +328,22 @@ function WhatsAppFlotante() {
 }
 
 export default function App() {
+  useReveal();
   return (
     <>
       <Header />
       <main>
         <Hero />
-        <LogoStrip />
+        <Clientes />
         <Servicios />
         <Flota />
         <ComoTrabajamos />
-        <Clientes />
         <Confianza />
         <Cotizar />
       </main>
       <Footer />
       <WhatsAppFlotante />
+      <BarraCelular />
     </>
   );
 }
