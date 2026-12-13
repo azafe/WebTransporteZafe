@@ -51,7 +51,7 @@ function Header() {
     <header className="top">
       <div className="wrap top-in">
         <a href="#inicio" className="brand" aria-label="Transporte Zafe, inicio">
-          <img src="/img/logo.jpg" alt="" width="40" height="40" />
+          <img src="/img/logo-tz.png" alt="" width="56" height="36" />
           <span><b>Transporte Zafe</b><small>Cargas desde Tucumán</small></span>
         </a>
         <nav className={`links ${abierto ? 'open' : ''}`} aria-label="Secciones">
@@ -270,7 +270,7 @@ function Cotizar() {
             <li><Clock size={20} /> {empresa.horario}</li>
           </ul>
           <div className="sign">
-            <div className="seal"><img src="/img/logo.jpg" alt="" width="44" height="44" /></div>
+            <img className="sign-logo" src="/img/logo-claro.png" alt="Logo de Transporte Zafe" width="96" height="80" loading="lazy" />
             <div><b>Transporte Zafe</b><span>Empresa familiar · {empresa.base}</span></div>
           </div>
         </div>
