@@ -51,7 +51,7 @@ h3 { font-stretch: 112%; font-weight: 800; letter-spacing: -0.01em; line-height:
 .top { position: sticky; top: 0; z-index: 100; background: var(--navy); color: #fff; border-bottom: 1px solid rgba(255,255,255,.08); }
 .top-in { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 20px; }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-.brand img { width: 40px; height: 40px; object-fit: contain; background: #fff; padding: 3px; }
+.brand img { width: auto; height: 36px; }
 .brand b { display: block; font-size: 19px; font-weight: 800; font-stretch: 112%; line-height: 1.1; }
 .brand small { display: block; font-size: 14px; color: var(--muted); }
 .links { display: flex; align-items: center; gap: 26px; }
@@ -136,8 +136,7 @@ h3 { font-stretch: 112%; font-weight: 800; letter-spacing: -0.01em; line-height:
 .contact a { color: #fff; text-decoration: none; font-weight: 600; }
 .contact a:hover { text-decoration: underline; }
 .sign { display: flex; align-items: center; gap: 16px; margin-top: 36px; }
-.seal { width: 56px; height: 56px; background: #fff; display: flex; align-items: center; justify-content: center; flex: none; }
-.seal img { width: 44px; height: 44px; object-fit: contain; }
+.sign-logo { width: 96px; height: auto; flex: none; }
 .sign b { display: block; font-size: 19px; font-stretch: 112%; }
 .sign span { color: var(--muted); font-size: 15px; }
 .form { background: #fff; color: var(--ink); border-radius: 8px; padding: 28px; }
