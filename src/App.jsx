@@ -144,11 +144,13 @@ function Flota() {
               <div className="unit-body">
                 <h3>{u.nombre}</h3>
                 <p>{u.uso}</p>
-                <ul className="unit-spec">
-                  {u.specs.map((s) => (
-                    <li key={s.k}><span>{s.k}</span><strong>{s.v ? s.v : <Pendiente />}</strong></li>
-                  ))}
-                </ul>
+                {u.specs.length > 0 && (
+                  <ul className="unit-spec">
+                    {u.specs.map((s) => (
+                      <li key={s.k}><span>{s.k}</span><strong>{s.v ? s.v : <Pendiente />}</strong></li>
+                    ))}
+                  </ul>
+                )}
               </div>
             </article>
           ))}
