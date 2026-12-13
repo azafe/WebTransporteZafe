@@ -49,7 +49,7 @@ a { color: inherit; }
 
 /* Hero */
 .hero { position: relative; min-height: 640px; display: flex; align-items: center; color: #fff; overflow: hidden; }
-.hero-media { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(17,20,24,.94) 0%, rgba(17,20,24,.82) 42%, rgba(17,20,24,.25) 75%, rgba(17,20,24,.1) 100%), url('/img/portada.jpg') center right / cover no-repeat; }
+.hero-media { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(17,20,24,.94) 0%, rgba(17,20,24,.82) 42%, rgba(17,20,24,.25) 75%, rgba(17,20,24,.1) 100%), url('/img/semilargo.jpg') 70% 62% / cover no-repeat; }
 .hero-in { position: relative; padding-top: 80px; padding-bottom: 80px; }
 .eyebrow { display: inline-block; font-size: .8rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--yellow); border-left: 3px solid var(--red); padding-left: 10px; margin-bottom: 18px; }
 .hero h1 { font-family: var(--head); font-weight: 800; font-size: clamp(2.6rem, 5.4vw, 4.4rem); line-height: 1.02; text-transform: uppercase; max-width: 680px; margin-bottom: 20px; }
@@ -190,7 +190,7 @@ a { color: inherit; }
   .hide-sm { display: none !important; }
   .topbar-in { justify-content: space-between; gap: 10px; }
   .hero { min-height: 0; }
-  .hero-media { background: linear-gradient(180deg, rgba(17,20,24,.55) 0%, rgba(17,20,24,.92) 55%, rgba(17,20,24,.98) 100%), url('/img/portada.jpg') center / cover no-repeat; }
+  .hero-media { background: linear-gradient(180deg, rgba(17,20,24,.55) 0%, rgba(17,20,24,.92) 55%, rgba(17,20,24,.98) 100%), url('/img/semilargo.jpg') 62% 60% / cover no-repeat; }
   .hero-in { padding-top: 70px; padding-bottom: 56px; }
   .hero-facts li { min-width: 0; flex: 1 1 33%; padding-right: 10px; }
   .hero-facts strong { font-size: 1.2rem; }

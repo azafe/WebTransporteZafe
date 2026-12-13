@@ -23,7 +23,7 @@ export const servicios = [
 ];
 
 export const flota = [
-  { tipo: 'Equipo', nombre: 'Semilargo 14,5 m', uso: 'Limón en bins, azúcar en bolsas y cargas paletizadas.', specs: null, foto: null },
+  { tipo: 'Equipo', nombre: 'Semilargo 14,5 m', uso: 'Limón en bins, azúcar en bolsas y cargas paletizadas.', specs: null, foto: '/img/semilargo.jpg' },
   { tipo: 'Equipo', nombre: 'Acoplados cañeros', uso: 'Caña de azúcar y granos a granel.', specs: 'Capacidad: 45 m³', foto: '/img/portada.jpg' },
   { tipo: 'Equipo', nombre: 'Batea de vuelco trasero', uso: 'Áridos, piedra y materiales a granel.', specs: 'Capacidad: 25 m³', foto: '/img/batea.jpg' },
   { tipo: 'Camión', nombre: 'Volkswagen 17.280', uso: 'Larga distancia.', specs: 'Carga útil: 17 t · 12 pallets', foto: '/img/VW17280.jpg' },
