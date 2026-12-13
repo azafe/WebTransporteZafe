@@ -23,6 +23,7 @@ function Header() {
       <div className="topbar">
         <div className="wrap topbar-in">
           <span><MapPin size={14} /> {empresa.base}</span>
+          <span className="hide-sm"><Clock size={14} /> Atención 24/7</span>
           <a href={waLink('Hola Transporte Zafe, quiero consultar por un viaje.')} target="_blank" rel="noopener noreferrer"><Phone size={14} /> {empresa.whatsappVisible}</a>
           <a href={`mailto:${empresa.email}`} className="hide-sm"><Mail size={14} /> {empresa.email}</a>
         </div>

@@ -6,7 +6,7 @@ export const empresa = {
   whatsapp: '5493815074390',
   whatsappVisible: '+54 381 507-4390',
   email: 'contacto@transportezafe.com.ar',
-  horario: null, // ej: 'Lunes a sábado, 7 a 20 h'
+  horario: 'Atención 24/7: respondemos consultas por celular y mail',
   anios: 15, // confirmar
 };
 
