@@ -31,10 +31,12 @@ export const flota = [
 ];
 
 // Marcas de la flota. potencia: null = a completar (Alvaro no la confirmó todavía).
+// Potencia según el nombre de cada modelo (confirmado por Alvaro, dic 2026).
 export const marcas = [
-  { nombre: 'Mercedes-Benz', potencia: null },
-  { nombre: 'Volkswagen', potencia: null },
-  { nombre: 'Iveco', potencia: null },
+  { nombre: 'Mercedes-Benz', potencia: '200 a 260 cv' },
+  { nombre: 'Ford', potencia: '310 cv' },
+  { nombre: 'Iveco', potencia: '280 cv' },
+  { nombre: 'Volkswagen', potencia: '280 cv' },
 ];
 
 export const clientes = [
