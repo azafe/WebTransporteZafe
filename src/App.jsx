@@ -1,10 +1,12 @@
 import React from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import Services from './components/Services'; // Subimos Servicios
-import Fleet from './components/Fleet';       // Subimos Flota
-import Clients from './components/Clients';   // Tu nuevo "CV"
-import About from './components/About';       // Bajamos la historia al final
+import Services from './components/Services';
+import Fleet from './components/Fleet';
+import Clients from './components/Clients';
+import WhyUs from './components/WhyUs';
+import Documentation from './components/Documentation';
+import About from './components/About';
 import Footer from './components/Footer';
 import WhatsAppBtn from './components/WhatsAppBtn';
 
@@ -13,15 +15,17 @@ function App() {
     <div className="App">
       <Navbar />
       <Hero />
-      
-      {/* BLOQUE DE VENTA DIRECTA */}
-      <Services /> 
+
+      {/* Qué hacemos y con qué */}
+      <Services />
       <Fleet />
-      
-      {/* BLOQUE DE CONFIANZA */}
+
+      {/* Confianza */}
       <Clients />
+      <WhyUs />
+      <Documentation />
       <About />
-      
+
       <Footer />
       <WhatsAppBtn />
     </div>

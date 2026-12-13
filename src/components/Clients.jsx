@@ -40,7 +40,7 @@ const Clients = () => {
       <div className="clients-container">
         <div className="clients-header">
           <h3 className="clients-title">Clientes que confiaron</h3>
-         
+          <p className="clients-subtitle">Empresas del NOA para las que ya hicimos viajes.</p>
         </div>
         
         <div className="experience-grid">

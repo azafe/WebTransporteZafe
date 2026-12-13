@@ -1,12 +1,11 @@
 import React from 'react';
 import './WhatsAppBtn.css';
+import { empresa } from '../data/empresa';
 
 export default function WhatsAppBtn() {
-  const telefono = "5493815074390";
   const mensaje = "Hola, estoy en su web y quiero consultar por transporte.";
   
-  // Usamos comillas invertidas normales sin miedo, gracias al 'EOF'
-  const url = `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`;
+  const url = `https://wa.me/${empresa.whatsapp}?text=${encodeURIComponent(mensaje)}`;
 
   return (
     <a 

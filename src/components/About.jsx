@@ -1,35 +1,33 @@
 import React from 'react';
+import { empresa } from '../data/empresa';
 
 export default function About() {
   return (
-    <section id="nosotros" className="section" style={{background: 'white'}}>
+    <section id="nosotros" className="section" style={{ background: 'white' }}>
       <div className="container">
-        <h2 className="section-title">Nuestra Trayectoria</h2>
-        
+        <h2 className="section-title">Nuestra trayectoria</h2>
+
         <div className="about-grid">
-          {/* Columna Izquierda: Texto */}
           <div className="about-text">
-            <p style={{fontSize: '1.1rem', marginBottom: '20px'}}>
-              En <strong>Transporte Zafe</strong>, entendemos que cada carga es un compromiso. 
-              Con base en San Miguel de Tucumán y más de <strong>15 años de experiencia</strong> en el rubro, 
-              hemos consolidado una logística eficiente para conectar el <strong>Norte Argentino</strong> con los principales puertos y centros de consumo del país.
+            <p style={{ fontSize: '1.1rem', marginBottom: '20px' }}>
+              En <strong>Transporte Zafe</strong> entendemos que cada carga es un compromiso.
+              Con base en Tucumán y más de <strong>{empresa.anios} años de experiencia</strong> en el rubro,
+              conectamos el <strong>Norte Argentino</strong> con los principales puertos y centros de consumo del país.
             </p>
-            <p style={{fontSize: '1.1rem'}}>
-              Nos especializamos en brindar seguridad, puntualidad y un trato personalizado, 
-              entendiendo las necesidades específicas de las <strong>industrias azucarera, citrícola y comercial</strong>.
+            <p style={{ fontSize: '1.1rem' }}>
+              Somos una empresa familiar: los dueños están en la operación todos los días.
+              Nos especializamos en seguridad, puntualidad y trato personalizado para las
+              <strong> industrias azucarera, citrícola y comercial</strong>.
             </p>
-            <div style={{marginTop: '20px'}}>
-               <a href="#contacto" style={{color: '#eab308', fontWeight: 'bold', textDecoration: 'none'}}>Conocer más sobre nosotros →</a>
+            <div style={{ marginTop: '20px' }}>
+              <a href="#contacto" className="link-accent">Pedir una cotización →</a>
             </div>
           </div>
 
-          {/* Columna Derecha: Imagen */}
           <div className="about-img-container">
-            {/* Usamos heroimage como provisional, o si tienes una foto de equipo mejor */}
-            <img src="/img/heroimage.jpg" alt="Equipo Transporte Zafe" className="about-img" />
+            <img src="/img/heroimage.jpg" alt="Camión de Transporte Zafe" className="about-img" loading="lazy" />
           </div>
         </div>
-
       </div>
     </section>
   );
