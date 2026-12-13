@@ -4,7 +4,7 @@ import {
   Menu, X, ShieldCheck, ArrowRight, Camera, MessageCircle, Handshake, Truck,
   ClipboardList, Smartphone, Wrench,
 } from 'lucide-react';
-import { empresa, waLink, servicios, flota, clientes, documentacion, tiposCarga } from './data/empresa';
+import { empresa, waLink, servicios, flota, marcas, clientes, documentacion, tiposCarga } from './data/empresa';
 import Pendiente from './components/Pendiente';
 
 const iconos = { citrus: Citrus, wheat: Wheat, boxes: Boxes, package: Package, mountain: Mountain, route: Route };
@@ -126,21 +126,12 @@ function Servicios() {
 }
 
 function Flota() {
-  const [filtro, setFiltro] = useState('Todos');
-  const lista = flota.filter((u) => filtro === 'Todos' || u.tipo === filtro);
   return (
     <section className="sec sec-gray" id="flota">
       <div className="wrap">
-        <SectionHead kicker="Flota" titulo="Unidades propias, listas para trabajar" texto="El mantenimiento lo manejamos nosotros y cada viaje queda registrado en nuestro sistema de gestión." />
-        <div className="filters">
-          {['Todos', 'Equipo', 'Camión'].map((f) => (
-            <button key={f} className={filtro === f ? 'on' : ''} onClick={() => setFiltro(f)}>
-              {f === 'Todos' ? 'Todos' : f === 'Equipo' ? 'Equipos y acoplados' : 'Camiones'}
-            </button>
-          ))}
-        </div>
+        <SectionHead kicker="Flota" titulo="Una unidad para cada tipo de trabajo" texto="Equipos propios para la zafra, el limón, los áridos y la carga general. El mantenimiento lo hacemos nosotros y cada viaje queda registrado en nuestro sistema de gestión." />
         <div className="fleet-grid">
-          {lista.map((u) => (
+          {flota.map((u) => (
             <article key={u.nombre} className="unit">
               <div className="unit-img">
                 {u.foto ? (
@@ -153,10 +144,25 @@ function Flota() {
               <div className="unit-body">
                 <h3>{u.nombre}</h3>
                 <p>{u.uso}</p>
-                <div className="unit-spec">{u.specs ? u.specs : <>Carga útil y pallets: <Pendiente /></>}</div>
+                <ul className="unit-spec">
+                  {u.specs.map((s) => (
+                    <li key={s.k}><span>{s.k}</span><strong>{s.v ? s.v : <Pendiente />}</strong></li>
+                  ))}
+                </ul>
               </div>
             </article>
           ))}
+        </div>
+        <div className="brands">
+          <p className="brands-title">Marcas con las que trabajamos</p>
+          <ul className="brands-row">
+            {marcas.map((m) => (
+              <li key={m.nombre}>
+                <strong>{m.nombre}</strong>
+                <span>Potencia: {m.potencia ? m.potencia : <Pendiente />}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
