@@ -25,7 +25,7 @@ export const servicios = [
 export const flota = [
   { tipo: 'Equipo', nombre: 'Semilargo 14,5 m', uso: 'Limón en bins, azúcar en bolsas y cargas paletizadas.', specs: null, foto: '/img/semilargo.jpg' },
   { tipo: 'Equipo', nombre: 'Acoplados cañeros', uso: 'Caña de azúcar y granos a granel.', specs: 'Capacidad: 45 m³', foto: '/img/portada.jpg' },
-  { tipo: 'Equipo', nombre: 'Batea de vuelco trasero', uso: 'Áridos, piedra y materiales a granel.', specs: 'Capacidad: 25 m³', foto: '/img/batea.jpg' },
+  { tipo: 'Equipo', nombre: 'Batea de vuelco trasero', uso: 'Áridos, piedra y materiales a granel.', specs: 'Capacidad: 25 m³', foto: '/img/batea.jpg', pos: '50% 62%' },
   { tipo: 'Camión', nombre: 'Volkswagen 17.280', uso: 'Larga distancia.', specs: 'Carga útil: 17 t · 12 pallets', foto: '/img/VW17280.jpg' },
   { tipo: 'Camión', nombre: 'Mercedes-Benz Atego 1726', uso: 'Distribución y carga media.', specs: 'Carga útil: 10 t · 10 pallets', foto: '/img/Atego1726.jpg' },
   { tipo: 'Camión', nombre: 'Iveco Tector 170E28', uso: 'Logística regional.', specs: 'Carga útil: 12 t · 12 pallets', foto: '/img/Iveco17280.JPG' },

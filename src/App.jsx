@@ -144,7 +144,7 @@ function Flota() {
             <article key={u.nombre} className="unit">
               <div className="unit-img">
                 {u.foto ? (
-                  <img src={u.foto} alt={u.nombre} loading="lazy" />
+                  <img src={u.foto} alt={u.nombre} loading="lazy" style={u.pos ? { objectPosition: u.pos } : undefined} />
                 ) : (
                   <div className="unit-ph"><Camera size={30} /><Pendiente texto="Foto a completar" /></div>
                 )}
