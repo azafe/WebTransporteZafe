@@ -1,0 +1,7 @@
+# Archivos del build con nombre único: se pueden guardar en caché por un año.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Fotos y logos: un día de caché.
+/img/*
+  Cache-Control: public, max-age=86400

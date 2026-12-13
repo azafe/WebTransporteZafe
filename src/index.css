@@ -25,6 +25,8 @@ h1, h2, .x { font-stretch: 125%; font-weight: 800; letter-spacing: -0.025em; lin
 h1 { font-size: clamp(38px, 6vw, 68px); }
 h2 { font-size: clamp(30px, 4.4vw, 50px); max-width: 820px; }
 h3 { font-stretch: 112%; font-weight: 800; letter-spacing: -0.01em; line-height: 1.15; }
+/* La línea chica sobre el título principal es parte del h1, para Google */
+h1 .eyebrow { display: block; font-stretch: 100%; line-height: 1.5; text-wrap: wrap; }
 .lead { font-size: 19px; color: var(--lead); max-width: 620px; margin-top: 18px; }
 .kicker, .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--red); margin-bottom: 14px; }
 .src { font-size: 14px; color: #6b7894; margin-top: 12px; }
@@ -78,7 +80,7 @@ h3 { font-stretch: 112%; font-weight: 800; letter-spacing: -0.01em; line-height:
 .next { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 44px; }
 .next > div { border-top: 4px solid var(--red); padding-top: 16px; }
 .next small { display: block; font-size: 14px; font-weight: 700; color: var(--red); margin-bottom: 6px; }
-.next b { display: block; font-size: 21px; font-stretch: 125%; font-weight: 800; letter-spacing: -0.01em; line-height: 1.15; margin-bottom: 6px; }
+.next b, .next h3 { display: block; font-size: 21px; font-stretch: 125%; font-weight: 800; letter-spacing: -0.01em; line-height: 1.15; margin-bottom: 6px; }
 .next p { color: var(--lead); }
 
 /* Clientes */
