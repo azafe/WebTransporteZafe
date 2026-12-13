@@ -51,8 +51,9 @@ function Header() {
 function Hero() {
   return (
     <section className="hero" id="inicio">
-      <div className="hero-media" role="img" aria-label="Acoplados cañeros de Transporte Zafe en una finca" />
+      <div className="hero-media" aria-hidden="true" />
       <div className="wrap hero-in">
+        <div className="hero-text">
         <p className="eyebrow">Transporte de cargas · Norte Argentino</p>
         <h1>Flota propia y trato directo para mover tu carga en el NOA</h1>
         <p className="hero-lead">
@@ -68,6 +69,11 @@ function Hero() {
           <li><strong>Flota propia</strong><span>camiones y equipos</span></li>
           <li><strong>Base en Tucumán</strong><span>viajes a todo el país</span></li>
         </ul>
+        </div>
+        <figure className="hero-photo">
+          <img src="/img/semilargo.jpg" alt="Semilargo de Transporte Zafe con lona roja" width="1280" height="960" />
+          <figcaption>Semilargo 14,5 m</figcaption>
+        </figure>
       </div>
     </section>
   );
