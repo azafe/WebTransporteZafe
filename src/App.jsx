@@ -245,10 +245,10 @@ function Confianza() {
           </div>
         </div>
         <div className="docs">
-          <h3><ShieldCheck size={22} /> Documentación y seguros al día</h3>
+          <h3><ShieldCheck size={22} /> Documentación para darnos de alta</h3>
           <p className="docs-sub">Te enviamos la carpeta para darnos de alta como proveedor.</p>
           <ul>
-            {documentacion.map((d) => (
+            {documentacion.filter((d) => d.detalle).map((d) => (
               <li key={d.titulo}>
                 <span className="docs-t">{d.titulo}</span>
                 <span className="docs-d">{d.detalle ? d.detalle : <Pendiente />}</span>
