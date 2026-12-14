@@ -3,6 +3,7 @@ import { Phone, Mail, MapPin, Clock, Menu, X, ArrowRight, MessageCircle, ShieldC
 import { empresa, waLink, servicios, flota, marcas, clientes, documentacion, tiposCarga } from './data/empresa';
 
 const WA_CONSULTA = 'Hola Transporte Zafe, quiero consultar por un viaje.';
+const WA_SEMILARGO = 'Hola Transporte Zafe, quiero consultar por el semilargo de 14,5 m.';
 
 // Aparición al hacer scroll y números que cuentan, como en las páginas de Zafe Labs.
 function useReveal() {
@@ -87,17 +88,24 @@ function Hero() {
               </a>
             </div>
           </div>
-          <div className="kpis rv" style={{ '--d': '.15s' }}>
-            <div className="kpi"><b data-count={empresa.anios} data-prefix="+">+{empresa.anios}</b><span>años en el rubro</span></div>
-            <div className="kpi"><b>24/7</b><span>respondemos por celular y mail</span></div>
-            <div className="kpi"><b data-count="4">4</b><span>tipos de unidad para cada trabajo</span></div>
-            <div className="kpi"><b data-count="25" data-suffix=" m³">25 m³</b><span>en la batea de vuelco</span></div>
-          </div>
+          <figure className="hero-photo rv" style={{ '--d': '.15s' }}>
+            <img src="/img/semilargo.jpg" alt="Semilargo de Transporte Zafe con lona roja" width="1280" height="960" />
+            <figcaption className="avail">
+              <span className="avail-tag">Disponible de diciembre a abril</span>
+              <b>Semilargo de 14,5 m</b>
+              <span>Tractor Iveco. Para limón en bins, azúcar en bolsas y cargas paletizadas.</span>
+              <a href={waLink(WA_SEMILARGO)} target="_blank" rel="noopener noreferrer" className="btn btn-acc">
+                <MessageCircle size={18} /> Consultar por el semilargo
+              </a>
+            </figcaption>
+          </figure>
         </div>
-        <figure className="hero-photo rv" style={{ '--d': '.25s' }}>
-          <img src="/img/semilargo.jpg" alt="Semilargo de Transporte Zafe con lona roja" width="1280" height="960" />
-          <figcaption>Semilargo 14,5 m · Tractor Iveco</figcaption>
-        </figure>
+        <div className="kpis rv" style={{ '--d': '.25s' }}>
+          <div className="kpi"><b data-count={empresa.anios} data-prefix="+">+{empresa.anios}</b><span>años en el rubro</span></div>
+          <div className="kpi"><b>24/7</b><span>respondemos por celular y mail</span></div>
+          <div className="kpi"><b data-count="4">4</b><span>tipos de unidad para cada trabajo</span></div>
+          <div className="kpi"><b data-count="25" data-suffix=" m³">25 m³</b><span>en la batea de vuelco</span></div>
+        </div>
       </div>
     </section>
   );
@@ -130,10 +138,22 @@ function Servicios() {
         <p className="kicker rv">Servicios</p>
         <h2 className="rv">Lo que transportamos.</h2>
         <p className="lead rv">Cargas de las industrias azucarera, citrícola y comercial, desde el NOA hacia todo el país.</p>
-        <div className="next">
-          {servicios.map((s, i) => (
-            <div key={s.titulo} className="rv" style={{ '--d': `${(i % 3) * 0.08}s` }}>
-              <small>{String(i + 1).padStart(2, '0')}</small>
+        <div className="svc-photo">
+          {servicios.filter((s) => s.foto).map((s, i) => (
+            <article key={s.titulo} className="mod svc rv" style={{ '--d': `${i * 0.08}s` }}>
+              <div className="svc-img"><img src={s.foto} alt="" loading="lazy" width="960" height="600" /></div>
+              <div className="svc-body">
+                <small>{String(i + 1).padStart(2, '0')}</small>
+                <b>{s.titulo}</b>
+                <p>{s.texto}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+        <div className="next next-4">
+          {servicios.filter((s) => !s.foto).map((s, i, arr) => (
+            <div key={s.titulo} className="rv" style={{ '--d': `${(i % 4) * 0.08}s` }}>
+              <small>{String(servicios.length - arr.length + i + 1).padStart(2, '0')}</small>
               <b>{s.titulo}</b>
               <p>{s.texto}</p>
             </div>
@@ -191,7 +211,7 @@ function ComoTrabajamos() {
     { t: 'Viaje registrado', d: 'Cada viaje queda en nuestro sistema, con app para choferes.' },
   ];
   return (
-    <section className="sec dark">
+    <section className="sec dark road">
       <div className="wrap">
         <p className="kicker rv">Cómo trabajamos</p>
         <h2 className="rv">De la consulta a la entrega.</h2>
@@ -263,12 +283,15 @@ function Cotizar() {
           <p className="kicker">Contacto</p>
           <h2>¿Tenés una carga para mover?</h2>
           <p className="lead">Completá los datos y nos llega por WhatsApp. Te respondemos con disponibilidad y precio.</p>
-          <ul className="contact">
-            <li><Phone size={20} /> <a href={waLink(WA_CONSULTA)} target="_blank" rel="noopener noreferrer">{empresa.whatsappVisible}</a></li>
-            <li><Mail size={20} /> <a href={`mailto:${empresa.email}`}>{empresa.email}</a></li>
-            <li><MapPin size={20} /> {empresa.base}, Argentina</li>
-            <li><Clock size={20} /> {empresa.horario}</li>
-          </ul>
+          <div className="qinfo">
+            <ul className="contact">
+              <li><Phone size={20} /> <a href={waLink(WA_CONSULTA)} target="_blank" rel="noopener noreferrer">{empresa.whatsappVisible}</a></li>
+              <li><Mail size={20} /> <a href={`mailto:${empresa.email}`}>{empresa.email}</a></li>
+              <li><MapPin size={20} /> {empresa.base}, Argentina</li>
+              <li><Clock size={20} /> {empresa.horario}</li>
+            </ul>
+            <img className="phone" src="/img/ambiente-celular.jpg" alt="Ejemplo de una consulta por WhatsApp a Transporte Zafe" width="480" height="777" loading="lazy" />
+          </div>
           <div className="sign">
             <img className="sign-logo" src="/img/logo-claro.png" alt="Logo de Transporte Zafe" width="96" height="80" loading="lazy" />
             <div><b>Transporte Zafe</b><span>Empresa familiar · {empresa.base}</span></div>
@@ -298,7 +321,7 @@ function Footer() {
   return (
     <footer className="foot">
       <div className="wrap foot-in">
-        <span>© {new Date().getFullYear()} Transporte Zafe · {empresa.base}</span>
+        <span>© {new Date().getFullYear()} Transporte Zafe · {empresa.base} · Las fotos de camiones son de nuestra flota; algunas imágenes de ambiente son ilustrativas.</span>
         <span>
           <a href={waLink(WA_CONSULTA)} target="_blank" rel="noopener noreferrer">{empresa.whatsappVisible}</a>
           {' · '}

@@ -14,8 +14,8 @@ export const waLink = (texto) =>
   `https://wa.me/${empresa.whatsapp}?text=${encodeURIComponent(texto)}`;
 
 export const servicios = [
-  { icono: 'citrus', titulo: 'Limón en bins', texto: 'Fruta en bins con semilargo, de finca a empaque, y limón a granel para industria.' },
-  { icono: 'wheat', titulo: 'Caña de azúcar', texto: 'Equipos cañeros propios para la zafra, de finca a ingenio.' },
+  { icono: 'citrus', titulo: 'Limón en bins', foto: '/img/ambiente-limon.jpg', texto: 'Fruta en bins con semilargo, de finca a empaque, y limón a granel para industria.' },
+  { icono: 'wheat', titulo: 'Caña de azúcar', foto: '/img/ambiente-cana.jpg', texto: 'Equipos cañeros propios para la zafra, de finca a ingenio.' },
   { icono: 'boxes', titulo: 'Azúcar en bolsas', texto: 'Distribución de bolsas de azúcar con semilargo.' },
   { icono: 'package', titulo: 'Cargas paletizadas', texto: 'Bebidas y mercadería general en semilargo y chasis.' },
   { icono: 'mountain', titulo: 'Granel y áridos', texto: 'Batea de vuelco para áridos, piedra, silaje y materiales a granel.' },
